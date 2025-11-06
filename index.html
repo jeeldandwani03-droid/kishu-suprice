@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hey My Baby Kishu 💕</title>
+<style>
+  body {
+    background: linear-gradient(180deg, #ffe6ef, #fff);
+    overflow: hidden;
+    font-family: 'Poppins', sans-serif;
+    text-align: center;
+    color: #444;
+  }
+
+  h1 {
+    color: #ff7eb9;
+    font-size: 24px;
+    margin-top: 40px;
+  }
+
+  .box {
+    width: 160px;
+    height: 160px;
+    background-color: #ffb6c1;
+    margin: 100px auto 20px auto;
+    border-radius: 20px;
+    position: relative;
+    cursor: pointer;
+    transition: transform 0.4s ease;
+    box-shadow: 0 5px 15px rgba(255, 182, 193, 0.5);
+  }
+
+  .lid {
+    width: 160px;
+    height: 40px;
+    background-color: #ff8fa3;
+    border-radius: 20px 20px 0 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+    transition: transform 0.5s ease;
+  }
+
+  .note {
+    display: none;
+    max-width: 300px;
+    margin: 30px auto;
+    padding: 20px;
+    background: white;
+    border-radius: 15px;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    animation: fadeIn 1s ease forwards;
+    white-space: pre-line;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+
+  @keyframes fadeIn {
+    from {opacity: 0; transform: translateY(20px);}
+    to {opacity: 1; transform: translateY(0);}
+  }
+
+  .heart {
+    position: fixed;
+    color: #ff7eb9;
+    animation: float 6s linear infinite;
+  }
+
+  @keyframes float {
+    0% {transform: translateY(100vh) scale(0.6);}
+    100% {transform: translateY(-10vh) scale(1);}
+  }
+
+  p.footer {
+    font-size: 14px;
+    color: #888;
+  }
+</style>
+</head>
+<body>
+
+<h1>Hey my baby Kishu 💕</h1>
+
+<div class="box" id="giftBox">
+  <div class="lid" id="lid"></div>
+</div>
+
+<p style="font-size: 15px; color:#555;">Tap the box to open 💝</p>
+
+<div class="note" id="note">
+  <p>look at you — scanning a QR code like a detective 😋  
+anyway, here’s your little surprise — me, being mushy again.
+
+i love how you feed me like i’ll forget to eat otherwise 🙈  
+how you care for me like i’m your tiny chaos to protect.  
+how you make every single effort — big or small — just to see me smile.
+
+i feel so much peace around you… like everything noisy in my head goes quiet.  
+i can be silly, weird, or dramatic — and you’ll still look at me like i’m the cutest thing ever (don’t deny it 😏).
+
+thank you for being my calm, my home, my safe space.  
+i love you more than you’ll ever guess 💞  
+
+Yours cute baby,  
+Tingu 😛💗</p>
+</div>
+
+<p class="footer">Made with love 💗</p>
+
+<script>
+  const box = document.getElementById('giftBox');
+  const lid = document.getElementById('lid');
+  const note = document.getElementById('note');
+
+  box.addEventListener('click', () => {
+    lid.style.transform = 'rotateX(120deg)';
+    setTimeout(() => {
+      note.style.display = 'block';
+      createHearts();
+    }, 500);
+  });
+
+  function createHearts() {
+    for (let i = 0; i < 20; i++) {
+      let heart = document.createElement('div');
+      heart.className = 'heart';
+      heart.textContent = '💖';
+      heart.style.left = Math.random() * 100 + 'vw';
+      heart.style.animationDuration = (4 + Math.random() * 3) + 's';
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 7000);
+    }
+  }
+</script>
+
+</body>
+</html>
